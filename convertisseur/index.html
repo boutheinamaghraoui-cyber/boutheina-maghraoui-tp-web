@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convertisseur</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="../index.html">Retour à l'accueil</a>
+    <h1>Convertisseur</h1>
+  </header>
+
+  <main>
+    <form id="formulaire">
+      <label for="categorie">Catégorie</label>
+      <select id="categorie">
+        <option value="longueur">Longueur</option>
+        <option value="masse">Masse</option>
+        <option value="temperature">Température</option>
+        <option value="devise">Devises</option>
+      </select>
+
+      <label for="valeur">Valeur à convertir</label>
+      <input id="valeur" type="text" value="1">
+      <p id="erreur"></p>
+
+      <div class="unites">
+        <div>
+          <label for="depart">De</label>
+          <select id="depart"></select>
+        </div>
+        <button id="inverser" type="button">Inverser</button>
+        <div>
+          <label for="arrivee">Vers</label>
+          <select id="arrivee"></select>
+        </div>
+      </div>
+    </form>
+
+    <section class="resultat">
+      <h2>Résultat</h2>
+      <p id="resultat">-</p>
+      <p class="note">Devises : taux indicatifs écrits dans le code.</p>
+    </section>
+  </main>
+
+</body>
+</html>
