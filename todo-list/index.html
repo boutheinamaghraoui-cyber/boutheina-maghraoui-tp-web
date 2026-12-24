@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="../index.html">Retour à l'accueil</a>
+    <h1>Ma To-Do List</h1>
+  </header>
+
+  <main>
+    <form id="formulaire">
+      <label for="champ">Nouvelle tâche</label>
+      <div class="ligne">
+        <input id="champ" type="text" placeholder="Qu'avez-vous à faire ?">
+        <button type="submit">Ajouter</button>
+      </div>
+    </form>
+    <p id="erreur"></p>
+
+    <ul id="liste"></ul>
+  </main>
+
+  <footer>
+    <p id="compteur"></p>
+  </footer>
+
+</body>
+</html>

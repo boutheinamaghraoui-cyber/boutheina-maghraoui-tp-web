@@ -1,0 +1,105 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 550px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: Arial, sans-serif;
+  background: #efeef8;
+  color: #1f1b3a;
+}
+
+a {
+  color: #4f3fd1;
+}
+
+h1 {
+  font-family: Georgia, serif;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.ligne {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: 2px solid #d9d6ee;
+  border-radius: 8px;
+}
+
+button {
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: #4f3fd1;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#erreur {
+  min-height: 1.5rem;
+  color: #b42318;
+}
+
+/* ----- Liste des tâches ----- */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: white;
+  border-radius: 8px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #d9d6ee;
+}
+
+li label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-weight: normal;
+}
+
+li button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  background: #b42318;
+}
+
+/* Tâche terminée : texte barré */
+li.terminee span {
+  color: #777;
+  text-decoration: line-through;
+}
+
+footer {
+  margin-top: 1rem;
+  color: #5d5978;
+}
+
+@media (max-width: 400px) {
+  .ligne {
+    flex-direction: column;
+  }
+}
