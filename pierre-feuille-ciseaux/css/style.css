@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: Arial, sans-serif;
+  background: #fff1ee;
+  color: #2a1620;
+}
+
+a {
+  color: #d6402b;
+}
+
+h1 {
+  font-family: Georgia, serif;
+}
+
+/* ----- Scores ----- */
+.scores {
+  display: flex;
+  justify-content: space-around;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+
+.scores strong {
+  font-size: 2rem;
+}
+
+/* ----- Choix affichés ----- */
+.arene {
+  display: flex;
+  justify-content: space-around;
+  font-size: 4rem;
+}
+
+.arene p {
+  margin: 0.5rem 0;
+}
+
+#message {
+  min-height: 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ----- Boutons ----- */
+.boutons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.choix {
+  padding: 1rem 0.3rem;
+  font-size: 1rem;
+  background: white;
+  border: 2px solid #f0d3cc;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.choix:hover {
+  transform: translateY(-4px);
+  border-color: #d6402b;
+}
+
+.choix:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#rejouer {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: #d6402b;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 400px) {
+  .arene {
+    font-size: 3rem;
+  }
+}
