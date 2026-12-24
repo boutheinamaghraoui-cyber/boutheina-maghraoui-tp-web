@@ -1,0 +1,473 @@
+/* ==========================================================
+   CV / Portfolio – Boutheina Maghraoui
+   1. Variables  2. Base  3. En-tête  4. Hero  5. Sections
+   6. Compétences  7. Projets  8. Contact  9. Pied et divers
+   ========================================================== */
+
+/* ---------- 1. Variables (thème clair par défaut) ---------- */
+:root {
+  --fond: #edf2f0;
+  --surface: #ffffff;
+  --texte: #12262b;
+  --discret: #50666b;
+  --accent: #0f6e66;
+  --accent-texte: #ffffff;
+  --ligne: #cfdcd9;
+  --erreur: #b42318;
+  --police-titre: Georgia, "Times New Roman", serif;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --fond: #0c1a1d;
+  --surface: #132529;
+  --texte: #e6f0ee;
+  --discret: #9db4b1;
+  --accent: #4fd1c0;
+  --accent-texte: #06201d;
+  --ligne: #25403f;
+  --erreur: #ff8a80;
+  color-scheme: dark;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 62rem);
+  margin-inline: auto;
+}
+
+/* ---------- 3. En-tête et navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.header-interne {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+}
+
+.logo {
+  margin-right: auto;
+  font-family: var(--police-titre);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.bouton-menu,
+.bouton-theme {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--texte);
+  background: transparent;
+  border: 1px solid var(--ligne);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bouton-menu:hover,
+.bouton-theme:hover {
+  border-color: var(--accent);
+}
+
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.nav.ouvert {
+  display: block;
+}
+
+.nav ul {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: 0.6rem 0;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 52rem) {
+  .bouton-menu {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    position: static;
+    background: transparent;
+    border: 0;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0;
+  }
+
+  .nav a {
+    padding: 0.25rem 0;
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- 4. Hero (touche échiquier : clin d'œil aux échecs) ---------- */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.damier {
+  height: 1rem;
+  background: repeating-conic-gradient(var(--accent) 0 25%, transparent 0 50%) 0 0 / 2rem 2rem;
+}
+
+.hero-interne {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-block: 3rem;
+}
+
+@media (min-width: 52rem) {
+  .hero-interne {
+    grid-template-columns: 14rem 1fr;
+    padding-block: 4rem;
+  }
+}
+
+.photo {
+  width: 12rem;
+  height: 12rem;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+}
+
+.role {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bouton-plein {
+  color: var(--accent-texte);
+  background: var(--accent);
+}
+
+.bouton-contour {
+  color: var(--accent);
+  background: transparent;
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- 5. Sections ---------- */
+.bloc {
+  padding-block: 3.5rem;
+}
+
+.bloc-alt {
+  background: var(--surface);
+  border-block: 1px solid var(--ligne);
+}
+
+.bloc h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.9rem;
+}
+
+.etape {
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  max-width: 46rem;
+}
+
+.etape h3,
+.projet h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.meta {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--discret);
+  font-size: 0.95rem;
+}
+
+.etape p:last-child {
+  margin-bottom: 0;
+}
+
+.sous-titre {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.liste-simple {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.liste-simple li {
+  margin-bottom: 0.5rem;
+}
+
+.duo {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 52rem) {
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- 6. Compétences (barres animées par le JavaScript) ---------- */
+.competences {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .competences {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.competence-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.competence-tete h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.competence-tete span {
+  color: var(--discret);
+  font-size: 0.9rem;
+}
+
+.competence p {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--discret);
+  font-size: 0.95rem;
+}
+
+.barre {
+  height: 0.55rem;
+  overflow: hidden;
+  background: var(--ligne);
+  border-radius: 999px;
+}
+
+.barre-remplie {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 1.2s ease;
+}
+
+.competence.anime .barre-remplie {
+  width: var(--niveau);
+}
+
+/* ---------- 7. Projets ---------- */
+.projets {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 52rem) {
+  .projets {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.projet {
+  padding: 1.25rem 0 0;
+  border-top: 4px solid var(--accent);
+}
+
+.technos {
+  color: var(--discret);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ---------- 8. Formulaire de contact ---------- */
+.champ {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--texte);
+  background: var(--surface);
+  border: 1px solid var(--discret);
+  border-radius: 6px;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  min-height: 1.3rem;
+  margin: 0.25rem 0 0;
+  color: var(--erreur);
+  font-size: 0.9rem;
+}
+
+.confirmation {
+  margin: 1rem 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 9. Pied de page, retour en haut, divers ---------- */
+.pied {
+  padding-block: 1.5rem;
+  color: var(--discret);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.pied p {
+  margin: 0;
+}
+
+.retour-haut {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-texte);
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.retour-haut[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .barre-remplie,
+  .bouton {
+    transition: none;
+  }
+
+  .bouton:hover {
+    transform: none;
+  }
+}
