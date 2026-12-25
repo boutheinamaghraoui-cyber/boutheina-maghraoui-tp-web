@@ -198,6 +198,7 @@ a {
   width: 12rem;
   height: 12rem;
   object-fit: cover;
+  object-position: center 25%;
   border: 4px solid var(--accent);
   border-radius: 50%;
 }
